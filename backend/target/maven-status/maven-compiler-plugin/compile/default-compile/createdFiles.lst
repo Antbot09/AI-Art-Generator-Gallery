@@ -1,0 +1,17 @@
+com\example\aiart\service\ArtGenerationService$DeepAIResponse.class
+com\example\aiart\config\CorsConfig.class
+com\example\aiart\service\ArtService.class
+com\example\aiart\config\StorageConfig.class
+com\example\aiart\model\ArtImage.class
+com\example\aiart\service\ImageGenerationService.class
+com\example\aiart\config\FileStorageConfig.class
+com\example\aiart\controller\ArtController.class
+com\example\aiart\repository\ArtworkRepository.class
+com\example\aiart\service\ImageGenerationService$DeepAIResponse.class
+com\example\aiart\config\FileStorageServiceConfig.class
+com\example\aiart\model\DeepAIResponse.class
+com\example\aiart\entity\ArtworkEntity.class
+com\example\aiart\service\ArtGenerationService.class
+com\example\aiart\config\WebConfig.class
+com\example\aiart\service\FileStorageService.class
+com\example\aiart\AiArtApplication.class

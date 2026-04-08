@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Art Generator - Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .gallery img { max-width: 300px; margin: 10px; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>AI Art Generator & Gallery (Demo)</h1>
+  <p>Enter a prompt to generate an image (mock generator). Replace with real Gemini integration in backend.</p>
+  <form id="genForm">
+    <input id="prompt" placeholder="A colorful abstract painting of city at night" size="60" />
+    <button type="submit">Generate</button>
+  </form>
+
+  <h2>Result</h2>
+  <div id="result"></div>
+
+  <h2>Gallery</h2>
+  <div id="gallery" class="gallery"></div>
+
+  <script>
+    async function fetchGallery() {
+      const res = await fetch('/api/gallery');
+      const items = await res.json();
+      const g = document.getElementById('gallery');
+      g.innerHTML = '';
+      items.forEach(i => {
+        const img = document.createElement('img');
+        img.src = i.url;
+        img.alt = i.prompt || i.filename;
+        g.appendChild(img);
+      })
+    }
+
+    document.getElementById('genForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const prompt = document.getElementById('prompt').value;
+      const res = await fetch('/api/generate', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({prompt})
+      });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('result').innerHTML = `<img src="${data.url}" style="max-width:600px;"/>`;
+        await fetchGallery();
+      } else {
+        document.getElementById('result').textContent = JSON.stringify(data);
+      }
+    });
+
+    // initial load
+    fetchGallery();
+  </script>
+</body>
+</html>
